@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Visual memory game!</h1>
+    <table>
+      {% for row in range(5) %}
+      <tr>
+        {% for val in grid[5*row:5*row+5] %}
+        <td class="{{ 'filled' if val != ' ' }}">{{ val }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </table>
+    <form action="{{ url_for('game_view') }}" method="post">
+      <button type="submit">Take picture</button>
+    </form>
+  </body>
+</html>
+
+<style>
+  table {
+    border-collapse: separate;
+  }
+
+  td {
+    border: 2px solid gray;
+    width: 100px;
+    height: 100px;
+    font-size: 80px;
+    text-align: center;
+    color: white;
+    border-radius: 5px;
+  }
+
+  .filled {
+    background-color: black;
+  }
+</style>

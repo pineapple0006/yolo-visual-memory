@@ -1,0 +1,16 @@
+[project]
+name = "visual-memory"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [{ name = "Pineapple", email = "neg20297@edu.neg.dk" }]
+requires-python = ">=3.14"
+dependencies = ["flask>=3.1.3", "ultralytics>=8.4.211"]
+
+[project.scripts]
+visual-memory = "visual_memory:main"
+train-model = "training:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
