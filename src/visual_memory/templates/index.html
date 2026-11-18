@@ -1,43 +1,51 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-  </head>
-  <body>
-    <h1>Visual memory game!</h1>
-    <table>
-      {% for row in range(5) %}
-      <tr>
-        {% for val in grid[5*row:5*row+5] %}
-        <td class="{{ 'filled' if val != ' ' }}">{{ val }}</td>
-        {% endfor %}
-      </tr>
-      {% endfor %}
-    </table>
-    <form action="{{ url_for('game_view') }}" method="post">
-      <button type="submit">Take picture</button>
-    </form>
-  </body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <h1>Visual memory game!</h1>
+        <table>
+            {% for row in range(4) %}
+            <tr>
+                {% for val in grid[5*row:5*row+5] %}
+                <td>
+                    {% if val in "ABCDE" %}
+                    <img src="static/{{ val }}.svg" alt="" />
+                    {% endif %}
+                </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+        <form action="{{ url_for('game_view') }}" method="post">
+            <button type="submit">Take picture</button>
+        </form>
+    </body>
 </html>
 
 <style>
-  table {
-    border-collapse: separate;
-  }
+    table {
+        border-collapse: collapse;
+    }
 
-  td {
-    border: 2px solid gray;
-    width: 100px;
-    height: 100px;
-    font-size: 80px;
-    text-align: center;
-    color: white;
-    border-radius: 5px;
-  }
+    tr {
+        display: flex;
+    }
 
-  .filled {
-    background-color: black;
-  }
+    td {
+        display: inline-flex;
+        border: 2px solid gray;
+        width: 100px;
+        height: 100px;
+        border-radius: 3px;
+        margin: 1px;
+    }
+
+    img {
+        stroke: black;
+        stroke-width: 10px;
+    }
 </style>

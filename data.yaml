@@ -1,10 +1,11 @@
 path: dataset # dataset root: absolute, or relative to where you run yolo
 train: images/train # relative to path
-val: images/train # relative to path
+val: images/test # relative to path
 
 names:
-  0: symbol1
-  1: symbol2
-  2: symbol3
-  3: symbol4
-  4: symbol5
+  0: A
+  1: B
+  2: C
+  3: D
+  4: E
+  5: X

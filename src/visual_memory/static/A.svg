@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="50.268333mm"
+   height="50.268326mm"
+   viewBox="0 0 50.268332 50.268326"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="layer1"
+     transform="translate(-149.86583,0.13416108)">
+    <g
+       id="g52"
+       transform="translate(150,-64.69228)">
+      <path
+         style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.3"
+         d="M 0,114.69228 25,64.692283"
+         id="path25" />
+      <path
+         style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.3"
+         d="M 50,114.69228 25,64.692283"
+         id="path26" />
+      <path
+         style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.3"
+         d="M 0,114.69228 50,89.692283"
+         id="path27" />
+      <path
+         style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.3"
+         d="m 0,64.692283 50,25"
+         id="path28" />
+      <path
+         style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.3"
+         d="M 50,64.692283 25,114.69228"
+         id="path29" />
+      <path
+         style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.3"
+         d="M 0,64.692283 25,114.69228"
+         id="path30" />
+      <path
+         style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.3"
+         d="M 50,114.69228 0,89.692283"
+         id="path31" />
+      <path
+         style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.3"
+         d="m 50,64.692283 -50,25"
+         id="path32" />
+    </g>
+  </g>
+</svg>
