@@ -3,10 +3,27 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Document</title>
+        <title>Visual Memory</title>
+
+        <script lang="text/javascript">
+            window.setTimeout( function() {
+              if (!{{ waiting }})
+              {
+                window.location.href = "/";
+              }
+            }, {{show_seconds}} * 1000);
+        </script>
     </head>
     <body>
-        <h1>Visual memory game!</h1>
+        <h1>Visual memory game! Meow! :D</h1>
+        {% if waiting %}
+        <h3>
+            Good job! Start next level when you're ready! Your current score is
+            {{ scr }}
+        </h3>
+        {% elif failed %}
+        <h3>You fucked up... Final score: {{ scr - 1 }}</h3>
+        {% endif %}
         <table>
             {% for row in range(4) %}
             <tr>
@@ -20,8 +37,19 @@
             </tr>
             {% endfor %}
         </table>
+        {% if not waiting %}
         <form action="{{ url_for('game_view') }}" method="post">
-            <button type="submit">Take picture</button>
+            <button type="submit">
+                {% if not round_num %} Start {% else %} Confirm {% endif %}
+            </button>
+        </form>
+        {% else %}
+        <form action="{{ url_for('game_view') }}?next=1" method="post">
+            <button type="submit">Next</button>
+        </form>
+        {% endif %}
+        <form action="{{ url_for('game_view') }}?reset=1" method="post">
+            <button type="submit">Restart</button>
         </form>
     </body>
 </html>

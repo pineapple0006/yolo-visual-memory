@@ -6,7 +6,7 @@ import cv2
 from flask import Flask, render_template, request
 from ultralytics import YOLO
 
-PERMUTATION_OPTIONS = list("AAAABBBBCCCCDDDDEEEE")
+PERMUTATION_OPTIONS = list("ABCDE" * 4)
 
 model = YOLO("best.pt")
 
@@ -17,14 +17,11 @@ current_frame = None
 app = Flask(__name__)
 round_number = 0
 current_placement = ""
-current_permutation = ""
-has_shown_permutation = False
-
-
-def sort_results(results):
-    sorted_results = []
-
-    return sorted_results
+current_permutation = "X" * 20
+should_show_permutation = True
+success = False
+fucked_up = False
+score = 0
 
 
 def _grab_frames():
@@ -67,31 +64,70 @@ def generate_permutation(amount):
     return "".join(permutation)
 
 
-def start_round():
-    pass
+def start_round(amount):
+    global current_permutation, should_show_permutation
+    should_show_permutation = True
+    current_permutation = generate_permutation(amount)
 
 
 @app.route("/", methods=["GET", "POST"])
 def game_view():
+    global \
+        round_number, \
+        should_show_permutation, \
+        current_permutation, \
+        success, \
+        fucked_up, \
+        score
+    should_show_permutation = False
+    status = False
     if request.method == "POST":
-        if round_number != 0:
-            start_round()
-        else:
+        score = round_number
+        if int(request.args.get("reset", "0")):
+            round_number = 0
+            should_show_permutation = True
+            current_permutation = "X" * 20
+            fucked_up = False
+
+        elif round_number == 0:
+            fucked_up = False
+            round_number += 1
+            start_round(round_number)
+            success = False
+
+        elif not int(request.args.get("next", "0")):
             process_picture(get_frame())
-    return render_template("index.html", grid=current_permutation, )
+            if len(current_placement) == 20:
+                status = current_permutation == current_placement
+                success = status
+                should_show_permutation = True
+                fucked_up = not success
+                if fucked_up:
+                    round_number = 0
 
+        if success and int(request.args.get("next", "0")):
+            round_number += 1
+            start_round(round_number)
+            success = False
 
-@app.route("/restart", methods=["POST"])
-def restart():
-    if request.method == "POST":
-        pass
+    return render_template(
+        "index.html",
+        grid=(current_permutation if should_show_permutation else "X" * 20),
+        round_num=round_number,
+        scr=score,
+        show_seconds=((0.2 * min(round_number, 20) + 5) - max(round_number - 20, 0))
+        if not fucked_up
+        else 9999999999,
+        waiting=(1 if status else 0),
+        failed=(1 if fucked_up else 0),
+    )
 
 
 def main() -> None:
-    global current_permutation
-    current_permutation = generate_permutation(5)
     t = threading.Thread(target=_grab_frames)
     t.daemon = True
     t.start()
+
+    process_picture(get_frame())
 
     app.run(debug=False, port=5001)
